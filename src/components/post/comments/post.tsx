@@ -10,7 +10,7 @@ const Post = () => {
 	let username: HTMLInputElement;
 	let content: HTMLTextAreaElement;
 
-	const post = useLocation().pathname.match(/[^/]*$/)![0]
+	const location = useLocation();
 
 	return <div class="mb-6 max-w-[40rem] w-full flex animate-appear flex-col">
 		<div class="flex">
@@ -19,7 +19,7 @@ const Post = () => {
 		</div>
 		<textarea ref={ content! } maxLength={ 256 } placeholder="Add to Discussion" class="w-full h-24 border-gray-300 p-2 text-gray-500 caret-gray-500 [&:placeholder-shown]:caret-gray-300 font-semibold font-opensans outline-none pointer cursor-none border rounded-md resize-none"/>
 		<button class="self-end mr-6 mt-2 px-6 py-3 text-white font-montserrat font-bold pointer cursor-none shadow-lg rounded-lg bg-blue-400/40 active:translate-y-[0.1rem] active:shadow-md hover:bg-blue-600/50 transition-[colors,transform]" onClick={ () => {
-			Comment(post, username.value, content.value);
+			Comment(location.pathname.match(/[^/]*$/)![0], username.value, content.value);
 			username.value = "";
 			content.value = "";
 		} }>Post</button>

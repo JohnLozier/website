@@ -1,4 +1,4 @@
-import { For, createEffect, createResource, createSignal, lazy } from "solid-js";
+import { For, createEffect, createResource, createSignal, lazy, onCleanup } from "solid-js";
 
 import GetComments from "../../../../api/getComments";
 import Loading from "../../../assets/svgs/loading.svg";
@@ -10,10 +10,17 @@ const Comment = lazy(() => import("./comment"));
 
 const LoadComments = () => {
 
-	const [ comments, { mutate } ] = createResource(useLocation().pathname.match(/[^/]*$/)![0], GetComments);
+	const location = useLocation();
+	const post = () => location.pathname.match(/[^/]*$/)![0];
+	const [ comments, { mutate } ] = createResource(post, GetComments);
 	const [ hidden, setHidden ] = createSignal(false)
 
-	RealTimeComments(mutate);
+	createEffect(() => {
+		const subscription = RealTimeComments(post(), mutate).catch(console.error);
+		onCleanup(() => {
+			subscription.then(unsubscribe => unsubscribe?.()).catch(console.error);
+		});
+	});
 
 	createEffect(() =>
 		comments() ? wait(() => setHidden(true), "0.5s") : null

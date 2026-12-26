@@ -1,5 +1,8 @@
 import PocketBase from "pocketbase";
 
-// planning on swapping to a different database in the future due to lack of customizablity with pocketbase
+import type Comments from "./types/comments";
 
-export default new PocketBase("https://johnlozier.pockethost.io");
+const pocketBase = new PocketBase("https://johnlozier.pockethost.io");
+
+export const comments = pocketBase.collection<Comments>("comments");
+export default pocketBase;

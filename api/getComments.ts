@@ -1,16 +1,9 @@
-import type Comments from "./types/comments";
-import pocketBase from "./pocketBase";
+import pocketBase, { comments } from "./pocketBase";
 
 const GetComments = async (post: string) =>
-	(await pocketBase.collection("comments").getList<Comments>(1, 50, {
+	(await comments.getList(1, 50, {
 		sort: "-created",
-		filter: `post = "${ post }"`
-	})).items.map(({ name, content, created, id, admin }) => ({
-		id,
-		name,
-		content,
-		created,
-		admin
-	}));
+		filter: pocketBase.filter("post = {:post}", { post })
+	})).items;
 
 export default GetComments;

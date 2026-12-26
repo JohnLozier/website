@@ -5,7 +5,7 @@ import DayJS from "dayjs";
 import { createAvatar } from "@dicebear/core";
 import { identicon } from "@dicebear/collection";
 
-const Comment = (props: { name: string, content: string, admin: Boolean, created: Date, index: number }) => {
+const Comment = (props: { name: string, content: string, admin: boolean, created: string, index: number }) => {
 
 	const Filter = new BadWords();
 

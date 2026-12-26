@@ -1,12 +1,6 @@
-import pocketBase from "./pocketBase";
+import { comments } from "./pocketBase";
 
-const Comment = async (post: string, name: string, content: string) => {
-	return (await pocketBase.collection("comments")).create({
-		post: post,
-		name: name,
-		content: content,
-		admin: "dfgdf"
-	});
-};
+const Comment = (post: string, name: string, content: string) =>
+	comments.create({ post, name, content });
 
 export default Comment;

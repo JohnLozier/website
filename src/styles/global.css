@@ -33,3 +33,9 @@ html, body, #root {
 	font-weight: 1 999; /* needed for chromium bug */
 	src: url("/fonts/Montserrat.woff2") format("woff2");
 }
+
+@font-face {
+	font-family: "mona";
+	font-weight: 1 999; /* needed for chromium bug */
+	src: url("/fonts/Mona.woff2") format("woff2");
+}

@@ -37,13 +37,15 @@ const sendToVercelAnalytics = (metric: Metric) => {
 };
 
 const Vitals = () => {
-	onCLS(sendToVercelAnalytics);
-	onFCP(sendToVercelAnalytics);
-	onFID(sendToVercelAnalytics);
-	onLCP(sendToVercelAnalytics);
-	onTTFB(sendToVercelAnalytics);
+  if (import.meta.env.MODE != "development") {
+    onCLS(sendToVercelAnalytics);
+    onFCP(sendToVercelAnalytics);
+    onFID(sendToVercelAnalytics);
+    onLCP(sendToVercelAnalytics);
+    onTTFB(sendToVercelAnalytics);
 
-	inject();
+    inject();
+  };
 };
 
 export default Vitals;

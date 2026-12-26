@@ -24,8 +24,9 @@ module.exports = {
 	theme: {
 		extend: {
 			fontFamily: {
-				"openSans": ["Open Sans", "sans-serif"],
-				"montserrat": ["Montserrat", "sans-serif"]
+				"openSans": "Open Sans",
+				"montserrat": "Montserrat",
+				"mona": "Mona"
 			},
 			screens: {
 				"xsm": "440px"
@@ -77,7 +78,7 @@ module.exports = {
 			},
 			transitionDelay: {
 				"250": "250ms"
-			}, 
+			},
 			animation: {
 				"menu": "menu 1s cubic-bezier(0.4, 0, 0.2, 1) forwards",
 				"name": "name 1s cubic-bezier(0.4, 0, 0.2, 1) forwards",

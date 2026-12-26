@@ -3,6 +3,6 @@ export default interface Comments {
 	post: string;
 	name: string;
 	content: string;
-	admin: Boolean;
-	created: Date;
+	admin: boolean;
+	created: string;
 };
