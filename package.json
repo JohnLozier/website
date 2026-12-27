@@ -13,7 +13,7 @@
     "@dicebear/core": "^5.3.4",
     "@solid-primitives/intersection-observer": "^2.0.8",
     "@solidjs/meta": "^0.28.2",
-    "@solidjs/router": "^0.5.1",
+    "@solidjs/router": "0.9.1",
     "bad-words": "^3.0.4",
     "crypto-js": "^4.1.1",
     "dayjs": "^1.11.7",

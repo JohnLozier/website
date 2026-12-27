@@ -21,8 +21,8 @@ importers:
         specifier: ^0.28.2
         version: 0.28.7(solid-js@1.9.21)
       '@solidjs/router':
-        specifier: ^0.5.1
-        version: 0.5.1(solid-js@1.9.21)
+        specifier: 0.9.1
+        version: 0.9.1(solid-js@1.9.21)
       bad-words:
         specifier: ^3.0.4
         version: 3.0.4
@@ -1769,10 +1769,10 @@ packages:
     peerDependencies:
       solid-js: '>=1.4.0'
 
-  '@solidjs/router@0.5.1':
-    resolution: {integrity: sha512-igyrwUqm/9T26Lb6l7oXwpc4lLUVqbhbN92wOL3NgLoLVmkQlUNTZciuAe+Su8XeJXlrWjl6oxDJDLt+6pws/g==}
+  '@solidjs/router@0.9.1':
+    resolution: {integrity: sha512-kRY75piOQsyoH75E/RP6lr7uVGFCjeeCCCJx7Z2D1Vc6+I1yFQjLCvE+6agXGwqDoWi6vbETP1g7gmp/L1mNLg==}
     peerDependencies:
-      solid-js: ^1.5.3
+      solid-js: ^1.8.4
 
   '@szmarczak/http-timer@4.0.6':
     resolution: {integrity: sha512-4BAffykYOgO+5nzBWYwE3W90sBgLJoUPRWWcL8wlyiM8IB8ipJz3UMJ9KXQd1RKQXpKp8Tutn80HZtWsu2u76w==}
@@ -6926,7 +6926,7 @@ snapshots:
     dependencies:
       solid-js: 1.9.21
 
-  '@solidjs/router@0.5.1(solid-js@1.9.21)':
+  '@solidjs/router@0.9.1(solid-js@1.9.21)':
     dependencies:
       solid-js: 1.9.21
 
